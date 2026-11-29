@@ -9,6 +9,7 @@ import { ExceptionFilter } from './filters/exception-filter.interface.js';
 import { OfferController } from './controllers/offer.controller.js';
 import { UserController } from './controllers/user.controller.js';
 import { FavoriteController } from './controllers/favorite.controller.js';
+import { CommentController } from './controllers/comment.controller.js';
 
 @injectable()
 export class RestApplication {
@@ -22,6 +23,7 @@ export class RestApplication {
     @inject(Component.OfferController) private readonly offerController: OfferController,
     @inject(Component.UserController) private readonly userController: UserController,
     @inject(Component.FavoriteController) private readonly favoriteController: FavoriteController,
+    @inject(Component.CommentController)private readonly commentController: CommentController,
   ) { }
 
   private registerMiddleware(): void {
@@ -37,6 +39,7 @@ export class RestApplication {
     this.app.use(this.offerController.getPremiumRouter());
     this.app.use('/users', this.userController.getRouter());
     this.app.use('/', this.favoriteController.getRouter());
+    this.app.use('/', this.commentController.getRouter());
   }
 
   private async initDb(): Promise<void> {

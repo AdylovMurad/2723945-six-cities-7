@@ -9,6 +9,7 @@ import { Route } from './route.interface.js';
 import { Config, RestSchema } from '../../shared/libs/config/index.js';
 import { createSHA256 } from '../../shared/helpers/index.js';
 import { HttpError } from '../filters/http-error.js';
+import { ValidateDtoMiddleware } from '../middleware/validate-dto.middleware.js';
 
 @injectable()
 export class UserController extends Controller {
@@ -25,6 +26,7 @@ export class UserController extends Controller {
       {
         path: '/register',
         method: 'post',
+        middlewares: [new ValidateDtoMiddleware(CreateUserDto)],
         handler: async (req, res) => {
           const userDto = req.body as CreateUserDto;
 
@@ -56,6 +58,7 @@ export class UserController extends Controller {
       {
         path: '/login',
         method: 'post',
+        middlewares: [new ValidateDtoMiddleware(LoginUserDto)],
         handler: async (req, res) => {
           const loginDto = req.body as LoginUserDto;
           const salt = this.config.get('salt');

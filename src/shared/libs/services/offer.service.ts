@@ -7,12 +7,15 @@ import { OfferService } from './offer-service.interface.js';
 import { CreateOfferDto } from './dto/create-offer.dto.js';
 import { UpdateOfferDto } from './dto/update-offer.dto.js';
 import { City } from '../../../types/city.type.js';
+import { CommentService } from './comment-service.interface.js';
 
 @injectable()
 export class DefaultOfferService implements OfferService {
   constructor(
     @inject(Component.OfferRepository)
     private readonly offerRepository: OfferRepository,
+    @inject(Component.CommentService)
+    private readonly commentService: CommentService,
   ) { }
 
   public async create(offer: CreateOfferDto): Promise<OfferEntity> {
@@ -36,7 +39,13 @@ export class DefaultOfferService implements OfferService {
   }
 
   public async delete(id: string): Promise<OfferEntity | null> {
-    return this.offerRepository.delete(id);
+    const deletedOffer = await this.offerRepository.delete(id);
+
+    if (deletedOffer) {
+      await this.commentService.deleteByOfferId(id);
+    }
+
+    return deletedOffer;
   }
 
   public async findPremiumByCity(city: City): Promise<OfferEntity[]> {

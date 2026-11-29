@@ -8,6 +8,7 @@ import { HttpError } from '../filters/http-error.js';
 import { StatusCodes } from 'http-status-codes';
 import { plainToInstance } from 'class-transformer';
 import { OfferPreviewRdo } from './dto/offer-preview.dto.js';
+import { ObjectIdMiddleware } from '../middleware/objectid.middleware.js';
 
 const TEMPORARY_USER_ID = '6af7593029dff35ac5336c82';
 
@@ -44,6 +45,7 @@ export class FavoriteController extends Controller {
       {
         path: '/offers/:offerId/favorite',
         method: 'post',
+        middlewares: [new ObjectIdMiddleware()],
         handler: async (req, res) => {
           const offerId = req.params.offerId as string;
 
@@ -62,6 +64,7 @@ export class FavoriteController extends Controller {
       {
         path: '/offers/:offerId/favorite',
         method: 'delete',
+        middlewares: [new ObjectIdMiddleware()],
         handler: async (req, res) => {
           const offerId = req.params.offerId as string;
 

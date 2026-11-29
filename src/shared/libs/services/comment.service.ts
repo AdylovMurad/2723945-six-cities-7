@@ -46,4 +46,8 @@ export class DefaultCommentService implements CommentService {
   public async findByOfferId(offerId: string): Promise<CommentEntity[]> {
     return this.commentRepository.findByOfferId(offerId);
   }
+
+  public async deleteByOfferId(offerId: string): Promise<void> {
+    await this.commentRepository.deleteByOfferId(offerId);
+  }
 }

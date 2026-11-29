@@ -10,6 +10,7 @@ import { AppExceptionFilter } from './filters/app-exception.filter.js';
 import { OfferController } from './controllers/offer.controller.js';
 import { UserController } from './controllers/user.controller.js';
 import { FavoriteController } from './controllers/favorite.controller.js';
+import { CommentController } from './controllers/comment.controller.js';
 
 const restContainer = new Container();
 
@@ -27,4 +28,5 @@ restContainer.bind(Component.ExceptionFilter).to(AppExceptionFilter).inSingleton
 restContainer.bind(Component.OfferController).to(OfferController).inSingletonScope();
 restContainer.bind(Component.UserController).to(UserController).inSingletonScope();
 restContainer.bind(Component.FavoriteController).to(FavoriteController).inSingletonScope();
+restContainer.bind(Component.CommentController).to(CommentController).inSingletonScope();
 export { restContainer };

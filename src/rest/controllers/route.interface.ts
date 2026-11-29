@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { Middleware } from '../middleware/middleware.interface.js';
 
 export type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 
@@ -10,4 +11,5 @@ export interface Route {
     res: Response,
     next: NextFunction
   ) => void | Promise<void>;
+  middlewares?: Middleware[];
 }

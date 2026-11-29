@@ -11,6 +11,14 @@ export class CommentRepository extends MongoRepository<CommentEntity> {
   }
 
   public async findByOfferId(offerId: string): Promise<CommentEntity[]> {
-    return this.model.find({ offer: offerId }).exec() as Promise<CommentEntity[]>;
+    return this.model
+      .find({ offer: offerId })
+      .sort({ createdAt: -1 })
+      .limit(50)
+      .exec() as Promise<CommentEntity[]>;
+  }
+
+  public async deleteByOfferId(offerId: string): Promise<void> {
+    await this.model.deleteMany({ offer: offerId }).exec();
   }
 }

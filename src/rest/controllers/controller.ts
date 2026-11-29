@@ -15,8 +15,16 @@ export abstract class Controller implements IController {
   public getRouter(): Router {
     const routes = this.configureRoutes();
 
-    routes.forEach(({ path, method, handler }) => {
-      this.router[method](path, asyncHandler(handler));
+    routes.forEach(({ path, method, handler, middlewares }) => {
+      const middlewareHandlers = middlewares?.map(
+        (middleware) => middleware.execute.bind(middleware)
+      ) ?? [];
+
+      this.router[method](
+        path,
+        ...middlewareHandlers,
+        asyncHandler(handler),
+      );
     });
 
     return this.router;
