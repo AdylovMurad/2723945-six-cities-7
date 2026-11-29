@@ -17,7 +17,7 @@ export class UserEntity {
   @prop({ required: true, unique: true })
   public email!: string;
 
-  @prop()
+  @prop({ default: '/static/default-avatar.png' })
   public avatarUrl?: string;
 
   @prop({ required: true, enum: USER_TYPES })

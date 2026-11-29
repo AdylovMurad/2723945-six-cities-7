@@ -1,8 +1,8 @@
+
 import { Types } from 'mongoose';
 import { Router } from 'express';
 import asyncHandler from 'express-async-handler';
 import { inject, injectable } from 'inversify';
-import { StatusCodes } from 'http-status-codes';
 import { Component } from '../../shared/types/index.js';
 import { Logger } from '../../shared/libs/logger/index.js';
 import { OfferService } from '../../shared/libs/services/index.js';
@@ -10,13 +10,13 @@ import { Controller } from './controller.js';
 import { Route } from './route.interface.js';
 import { CreateOfferDto } from '../../shared/libs/services/dto/create-offer.dto.js';
 import { UpdateOfferDto } from '../../shared/libs/services/dto/update-offer.dto.js';
-import { HttpError } from '../filters/http-error.js';
 import { City } from '../../types/city.type.js';
 import { plainToInstance } from 'class-transformer';
 import { OfferPreviewRdo } from './dto/offer-preview.dto.js';
 import { OfferRdo } from './dto/offer.rdo.js';
 import { ObjectIdMiddleware } from '../middleware/objectid.middleware.js';
 import { ValidateDtoMiddleware } from '../middleware/validate-dto.middleware.js';
+import { ExistMiddleware } from '../middleware/exist.middleware.js';
 
 @injectable()
 export class OfferController extends Controller {
@@ -99,20 +99,12 @@ export class OfferController extends Controller {
       {
         path: '/:offerId',
         method: 'get',
-        middlewares: [new ObjectIdMiddleware()],
-        handler: async (req, res) => {
-          const offerId = Array.isArray(req.params.offerId)
-            ? req.params.offerId[0]
-            : req.params.offerId;
-
-          const offer = await this.offerService.findById(offerId);
-
-          if (!offer) {
-            throw new HttpError(
-              StatusCodes.NOT_FOUND,
-              `Offer with id ${offerId} not found`,
-            );
-          }
+        middlewares: [
+          new ObjectIdMiddleware(),
+          new ExistMiddleware(this.offerService, 'offerId', 'offer'),
+        ],
+        handler: async (_req, res) => {
+          const offer = res.locals.offer;
 
           const offerRdo = plainToInstance(
             OfferRdo,
@@ -129,25 +121,16 @@ export class OfferController extends Controller {
         middlewares: [
           new ObjectIdMiddleware(),
           new ValidateDtoMiddleware(UpdateOfferDto),
+          new ExistMiddleware(this.offerService, 'offerId', 'offer'),
         ],
         handler: async (req, res) => {
-          const offerId = Array.isArray(req.params.offerId)
-            ? req.params.offerId[0]
-            : req.params.offerId;
-
+          const offerId = req.params.offerId as string;
           const offerData = req.body as UpdateOfferDto;
 
           const updatedOffer = await this.offerService.update(
             offerId,
             offerData,
           );
-
-          if (!updatedOffer) {
-            throw new HttpError(
-              StatusCodes.NOT_FOUND,
-              `Offer with id ${offerId} not found`,
-            );
-          }
 
           const offerRdo = plainToInstance(
             OfferRdo,
@@ -161,20 +144,14 @@ export class OfferController extends Controller {
       {
         path: '/:offerId',
         method: 'delete',
-        middlewares: [new ObjectIdMiddleware()],
+        middlewares: [
+          new ObjectIdMiddleware(),
+          new ExistMiddleware(this.offerService, 'offerId', 'offer'),
+        ],
         handler: async (req, res) => {
-          const offerId = Array.isArray(req.params.offerId)
-            ? req.params.offerId[0]
-            : req.params.offerId;
+          const offerId = req.params.offerId as string;
 
-          const deletedOffer = await this.offerService.delete(offerId);
-
-          if (!deletedOffer) {
-            throw new HttpError(
-              StatusCodes.NOT_FOUND,
-              `Offer with id ${offerId} not found`,
-            );
-          }
+          await this.offerService.delete(offerId);
 
           this.noContent(res);
         },

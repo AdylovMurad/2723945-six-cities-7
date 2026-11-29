@@ -1,8 +1,8 @@
 import { OfferEntity, UserDocument } from '../models/index.js';
 import { CreateUserDto } from './dto/index.js';
+import { DatabaseService } from './database-service.interface.js';
 
-export interface UserService {
-  findById(id: string): Promise<UserDocument | null>;
+export interface UserService extends DatabaseService<UserDocument> {
   findByEmail(email: string): Promise<UserDocument | null>;
   create(user: CreateUserDto): Promise<UserDocument>;
   findOrCreate(user: CreateUserDto): Promise<UserDocument>;
@@ -11,4 +11,5 @@ export interface UserService {
   findFavoriteOffers(userId: string): Promise<OfferEntity[]>;
   findByEmailWithPassword(email: string): Promise<UserDocument | null>;
   verifyUser(email: string, password: string, salt: string): Promise<UserDocument | null>;
+  updateAvatarUrl(userId: string, avatarUrl: string): Promise<UserDocument | null>;
 }

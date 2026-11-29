@@ -6,6 +6,7 @@
 /mocks/generated-*.tsv
 /docs/
 .idea/*
+/upload
 
 .env
 

@@ -11,6 +11,7 @@ export interface RestSchema {
   dbPort: number;
   dbName: string;
   salt: string;
+  uploadDirectory: string;
 }
 
 export const configRestSchema = convict<RestSchema>({
@@ -59,5 +60,11 @@ export const configRestSchema = convict<RestSchema>({
     },
     default: null,
     env: 'SALT',
+  },
+  uploadDirectory: {
+    doc: 'Directory for uploaded files',
+    format: String,
+    default: './upload',
+    env: 'UPLOAD_DIRECTORY',
   },
 });

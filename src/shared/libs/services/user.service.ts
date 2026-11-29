@@ -18,6 +18,13 @@ export class DefaultUserService implements UserService {
     return this.userRepository.findById(id) as Promise<UserDocument | null>;
   }
 
+  public async updateAvatarUrl(
+    userId: string,
+    avatarUrl: string,
+  ): Promise<UserDocument | null> {
+    return this.userRepository.update(userId, { avatarUrl }) as Promise<UserDocument | null>;
+  }
+
   public async findByEmail(email: string): Promise<UserDocument | null> {
     return this.userRepository.findByEmail(email) as Promise<UserDocument | null>;
   }

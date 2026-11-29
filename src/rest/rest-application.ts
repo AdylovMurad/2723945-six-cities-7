@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { inject, injectable } from 'inversify';
 import { Logger } from '../shared/libs/logger/index.js';
 import { Config, RestSchema } from '../shared/libs/config/index.js';
@@ -23,11 +24,21 @@ export class RestApplication {
     @inject(Component.OfferController) private readonly offerController: OfferController,
     @inject(Component.UserController) private readonly userController: UserController,
     @inject(Component.FavoriteController) private readonly favoriteController: FavoriteController,
-    @inject(Component.CommentController)private readonly commentController: CommentController,
+    @inject(Component.CommentController) private readonly commentController: CommentController,
   ) { }
 
   private registerMiddleware(): void {
     this.app.use(express.json());
+
+    this.app.use(
+      '/upload',
+      express.static(path.resolve(this.config.get('uploadDirectory'))),
+    );
+
+    this.app.use(
+      '/static',
+      express.static(path.resolve('./public')),
+    );
   }
 
   private registerExceptionFilter(): void {

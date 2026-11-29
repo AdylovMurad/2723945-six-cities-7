@@ -18,11 +18,6 @@ export class DefaultCommentService implements CommentService {
 
   public async create(comment: CreateCommentDto): Promise<CommentEntity> {
     const offerId = String(comment.offer);
-    const offer = await this.offerRepository.findById(offerId);
-
-    if (!offer) {
-      throw new Error('Offer not found');
-    }
 
     const newComment = await this.commentRepository.create({
       ...comment,

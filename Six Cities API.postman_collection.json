@@ -1,0 +1,43 @@
+{
+  "info": {
+    "_postman_id": "a8f91072-c0e5-42e8-9bc2-1424532e05e4",
+    "name": "Six Cities API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22989423",
+    "_collection_link": "https://go.postman.co/collection/22989423-a8f91072-c0e5-42e8-9bc2-1424532e05e4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Upload user avatar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "avatar",
+              "type": "file",
+              "uuid": "ecc1a731-57fc-41eb-803a-02324f20106f",
+              "src": "/C:/Users/Мурад/Downloads/photo_2024-07-01_09-20-48.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:4000/users/6b0c194a4f9f9524aacdc634/avatar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "users",
+            "6b0c194a4f9f9524aacdc634",
+            "avatar"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

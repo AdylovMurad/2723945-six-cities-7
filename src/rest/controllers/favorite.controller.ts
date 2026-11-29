@@ -1,14 +1,18 @@
 import { inject, injectable } from 'inversify';
+import { plainToInstance } from 'class-transformer';
+import { StatusCodes } from 'http-status-codes';
+
 import { Component } from '../../shared/types/index.js';
 import { Logger } from '../../shared/libs/logger/index.js';
-import { UserService } from '../../shared/libs/services/index.js';
+import { OfferService, UserService } from '../../shared/libs/services/index.js';
+
 import { Controller } from './controller.js';
 import { Route } from './route.interface.js';
 import { HttpError } from '../filters/http-error.js';
-import { StatusCodes } from 'http-status-codes';
-import { plainToInstance } from 'class-transformer';
+
 import { OfferPreviewRdo } from './dto/offer-preview.dto.js';
 import { ObjectIdMiddleware } from '../middleware/objectid.middleware.js';
+import { ExistMiddleware } from '../middleware/exist.middleware.js';
 
 const TEMPORARY_USER_ID = '6af7593029dff35ac5336c82';
 
@@ -17,6 +21,7 @@ export class FavoriteController extends Controller {
   constructor(
     @inject(Component.Logger) logger: Logger,
     @inject(Component.UserService) private readonly userService: UserService,
+    @inject(Component.OfferService) private readonly offerService: OfferService,
   ) {
     super(logger);
   }
@@ -45,7 +50,10 @@ export class FavoriteController extends Controller {
       {
         path: '/offers/:offerId/favorite',
         method: 'post',
-        middlewares: [new ObjectIdMiddleware()],
+        middlewares: [
+          new ObjectIdMiddleware(),
+          new ExistMiddleware(this.offerService, 'offerId', 'offer'),
+        ],
         handler: async (req, res) => {
           const offerId = req.params.offerId as string;
 
@@ -55,7 +63,7 @@ export class FavoriteController extends Controller {
           );
 
           if (!user) {
-            throw new HttpError(StatusCodes.NOT_FOUND, 'User or offer not found');
+            throw new HttpError(StatusCodes.NOT_FOUND, 'User not found');
           }
 
           res.sendStatus(StatusCodes.CREATED);
@@ -64,7 +72,10 @@ export class FavoriteController extends Controller {
       {
         path: '/offers/:offerId/favorite',
         method: 'delete',
-        middlewares: [new ObjectIdMiddleware()],
+        middlewares: [
+          new ObjectIdMiddleware(),
+          new ExistMiddleware(this.offerService, 'offerId', 'offer'),
+        ],
         handler: async (req, res) => {
           const offerId = req.params.offerId as string;
 
