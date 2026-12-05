@@ -12,6 +12,7 @@ export interface RestSchema {
   dbName: string;
   salt: string;
   uploadDirectory: string;
+  tokenSecret: string;
 }
 
 export const configRestSchema = convict<RestSchema>({
@@ -66,5 +67,15 @@ export const configRestSchema = convict<RestSchema>({
     format: String,
     default: './upload',
     env: 'UPLOAD_DIRECTORY',
+  },
+  tokenSecret: {
+    doc: 'Secret key for JWT',
+    format: (value: unknown) => {
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        throw new Error('Must be a non-empty string');
+      }
+    },
+    default: null,
+    env: 'TOKEN_SECRET',
   },
 });

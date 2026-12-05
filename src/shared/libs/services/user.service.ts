@@ -1,5 +1,4 @@
 import { inject, injectable } from 'inversify';
-
 import { Component } from '../../types/index.js';
 import { OfferEntity, UserDocument } from '../models/index.js';
 import { UserRepository } from '../repositories/index.js';
@@ -57,6 +56,10 @@ export class DefaultUserService implements UserService {
 
   public async findFavoriteOffers(userId: string): Promise<OfferEntity[]> {
     return this.userRepository.findFavoriteOffers(userId);
+  }
+
+  public async findFavoriteOfferIds(userId: string): Promise<string[]> {
+    return this.userRepository.findFavoriteOfferIds(userId);
   }
 
   public async verifyUser(email: string, password: string, salt: string): Promise<UserDocument | null> {

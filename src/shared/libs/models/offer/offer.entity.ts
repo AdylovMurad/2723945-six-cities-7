@@ -1,16 +1,6 @@
-import {
-  getModelForClass,
-  modelOptions,
-  prop,
-  Ref,
-} from '@typegoose/typegoose';
-
-import {
-  GOODS_VALUES,
-  HOUSING_TYPES,
-  Goods,
-  HousingType,
-} from '../../../../types/offer.type.js';
+import { Types } from 'mongoose';
+import { getModelForClass, modelOptions, prop, Ref, } from '@typegoose/typegoose';
+import { GOODS_VALUES, HOUSING_TYPES, Goods, HousingType, } from '../../../../types/offer.type.js';
 import { City } from '../../../../types/city.type.js';
 import type { UserEntity } from '../user/user.entity.js';
 
@@ -89,3 +79,8 @@ export class OfferEntity {
 }
 
 export const OfferModel = getModelForClass(OfferEntity);
+
+export type OfferDocument = OfferEntity & {
+  _id: Types.ObjectId;
+  toObject(): OfferEntity & { _id: Types.ObjectId };
+};

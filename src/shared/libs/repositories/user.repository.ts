@@ -48,4 +48,13 @@ export class UserRepository extends MongoRepository<UserEntity> {
       .select('+password')
       .exec() as Promise<UserDocument | null>;
   }
+
+  public async findFavoriteOfferIds(userId: string): Promise<string[]> {
+    const user = await this.model
+      .findById(userId)
+      .select('favoriteOffers')
+      .exec();
+
+    return user?.favoriteOffers?.map((id) => id.toString()) ?? [];
+  }
 }

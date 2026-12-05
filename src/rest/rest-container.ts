@@ -11,6 +11,9 @@ import { OfferController } from './controllers/offer.controller.js';
 import { UserController } from './controllers/user.controller.js';
 import { FavoriteController } from './controllers/favorite.controller.js';
 import { CommentController } from './controllers/comment.controller.js';
+import { TokenService } from '../shared/libs/auth/index.js';
+import { AuthMiddleware } from './middleware/auth.middleware.js';
+import { OptionalAuthMiddleware } from './middleware/optional-auth.middleware.js';
 
 const restContainer = new Container();
 
@@ -29,4 +32,7 @@ restContainer.bind(Component.OfferController).to(OfferController).inSingletonSco
 restContainer.bind(Component.UserController).to(UserController).inSingletonScope();
 restContainer.bind(Component.FavoriteController).to(FavoriteController).inSingletonScope();
 restContainer.bind(Component.CommentController).to(CommentController).inSingletonScope();
+restContainer.bind(Component.TokenService).to(TokenService).inSingletonScope();
+restContainer.bind(AuthMiddleware).toSelf();
+restContainer.bind(OptionalAuthMiddleware).toSelf();
 export { restContainer };

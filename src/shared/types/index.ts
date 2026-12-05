@@ -14,4 +14,5 @@ export const Component = {
   ExceptionFilter: Symbol.for('ExceptionFilter'),
   FavoriteController: Symbol.for('FavoriteController'),
   CommentController: Symbol.for('CommentController'),
+  TokenService: Symbol.for('TokenService'),
 } as const;

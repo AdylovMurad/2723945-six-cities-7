@@ -3,22 +3,23 @@ import { StatusCodes } from 'http-status-codes';
 import { Component } from '../../shared/types/index.js';
 import { Logger } from '../../shared/libs/logger/index.js';
 import { UserService } from '../../shared/libs/services/index.js';
-import { CreateUserDto, LoginUserDto, } from '../../shared/libs/services/dto/index.js';
+import { CreateUserDto, LoginUserDto } from '../../shared/libs/services/dto/index.js';
+import { TokenService } from '../../shared/libs/auth/index.js';
 import { Controller } from './controller.js';
 import { Route } from './route.interface.js';
 import { Config, RestSchema } from '../../shared/libs/config/index.js';
 import { createSHA256 } from '../../shared/helpers/index.js';
 import { HttpError } from '../filters/http-error.js';
 import { ValidateDtoMiddleware } from '../middleware/validate-dto.middleware.js';
-import { ObjectIdMiddleware } from '../middleware/objectid.middleware.js';
-import { ExistMiddleware } from '../middleware/exist.middleware.js';
 import { UploadFileMiddleware } from '../middleware/upload-file.middleware.js';
+import { AuthMiddleware } from '../middleware/auth.middleware.js';
 
 @injectable()
 export class UserController extends Controller {
   constructor(
     @inject(Component.Logger) logger: Logger,
     @inject(Component.UserService) private readonly userService: UserService,
+    @inject(Component.TokenService) private readonly tokenService: TokenService,
     @inject(Component.Config) private readonly config: Config<RestSchema>,
   ) {
     super(logger);
@@ -32,7 +33,6 @@ export class UserController extends Controller {
         middlewares: [new ValidateDtoMiddleware(CreateUserDto)],
         handler: async (req, res) => {
           const userDto = req.body as CreateUserDto;
-
           const existingUser = await this.userService.findByEmail(userDto.email);
 
           if (existingUser) {
@@ -79,26 +79,38 @@ export class UserController extends Controller {
             );
           }
 
-          this.ok(res, { token: 'temporary-token' });
+          const token = await this.tokenService.createToken(user._id.toString());
+
+          this.ok(res, { token });
         },
       },
       {
-        path: '/:userId/avatar',
+        path: '/login',
+        method: 'get',
+        middlewares: [
+          new AuthMiddleware(this.tokenService, this.userService),
+        ],
+        handler: async (_req, res) => {
+          const user = res.locals.user;
+
+          this.ok(res, {
+            id: user._id.toString(),
+            name: user.name,
+            email: user.email,
+            type: user.type,
+            avatarUrl: user.avatarUrl,
+          });
+        },
+      },
+      {
+        path: '/avatar',
         method: 'post',
         middlewares: [
-          new ObjectIdMiddleware(),
-          new ExistMiddleware(this.userService, 'userId', 'user'),
+          new AuthMiddleware(this.tokenService, this.userService),
           new UploadFileMiddleware(this.config),
         ],
         handler: async (req, res) => {
-          const userId = req.params.userId;
-
-          if (typeof userId !== 'string') {
-            throw new HttpError(
-              StatusCodes.BAD_REQUEST,
-              'Invalid user ID',
-            );
-          }
+          const userId = res.locals.user._id.toString();
 
           if (!req.file) {
             throw new HttpError(

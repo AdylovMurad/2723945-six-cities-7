@@ -15,7 +15,6 @@ export class OfferPreviewRdo {
   public housingType!: string;
 
   @Expose()
-  @Transform(() => false)
   public isFavorite!: boolean;
 
   @Expose()

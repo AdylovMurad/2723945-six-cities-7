@@ -12,4 +12,5 @@ export interface UserService extends DatabaseService<UserDocument> {
   findByEmailWithPassword(email: string): Promise<UserDocument | null>;
   verifyUser(email: string, password: string, salt: string): Promise<UserDocument | null>;
   updateAvatarUrl(userId: string, avatarUrl: string): Promise<UserDocument | null>;
+  findFavoriteOfferIds(userId: string): Promise<string[]>;
 }
