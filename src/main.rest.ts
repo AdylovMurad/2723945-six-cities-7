@@ -7,5 +7,8 @@ const application = restContainer.get<RestApplication>(
   Component.RestApplication
 );
 
-application.init();
+application.init().catch((error: Error) => {
+  console.error(error);
+  throw error;
+});
 

@@ -88,13 +88,13 @@ function toLocation(value: string): Location {
   };
 }
 
-function parseOffer(row: string[], lineNumber: number): Offer {
-  if (row.length !== EXPECTED_HEADER.length) {
+function parseOffer(columns: string[], lineNumber: number): Offer {
+  if (columns.length !== EXPECTED_HEADER.length) {
     throw new Error(`Количество колонок не совпадает с заголовком на строке ${lineNumber}.`);
   }
 
   const raw = Object.fromEntries(
-    EXPECTED_HEADER.map((key, index) => [key, row[index]?.trim() ?? ''])
+    EXPECTED_HEADER.map((key, index) => [key, columns[index]?.trim() ?? ''])
   ) as Record<string, string>;
 
   return {
