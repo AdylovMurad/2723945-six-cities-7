@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 
 import { Token } from './utils';
 
-const BACKEND_URL = 'http://localhost:4000';
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:4000';
 const REQUEST_TIMEOUT = 5000;
 
 export const createAPI = (): AxiosInstance => {

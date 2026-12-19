@@ -13,6 +13,7 @@ import { HttpError } from '../filters/http-error.js';
 import { ValidateDtoMiddleware } from '../middleware/validate-dto.middleware.js';
 import { UploadFileMiddleware } from '../middleware/upload-file.middleware.js';
 import { AuthMiddleware } from '../middleware/auth.middleware.js';
+import { AnonymousMiddleware } from '../middleware/anonymous.middleware.js';
 
 @injectable()
 export class UserController extends Controller {
@@ -30,7 +31,10 @@ export class UserController extends Controller {
       {
         path: '/register',
         method: 'post',
-        middlewares: [new ValidateDtoMiddleware(CreateUserDto)],
+        middlewares: [
+          new AnonymousMiddleware(this.tokenService, this.userService),
+          new ValidateDtoMiddleware(CreateUserDto),
+        ],
         handler: async (req, res) => {
           const userDto = req.body as CreateUserDto;
           const existingUser = await this.userService.findByEmail(userDto.email);

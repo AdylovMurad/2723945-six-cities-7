@@ -29,7 +29,6 @@ paths:
           schema:
             type: integer
             minimum: 1
-            maximum: 60
             default: 60
       responses:
         "200":
@@ -359,13 +358,13 @@ components:
         email:
           type: string
           format: email
-        avatar:
+        avatarUrl:
           type: string
           format: uri
         type:
           type: string
           enum:
-            - обычный
+            - regular
             - pro
 
     RegisterUser:
@@ -390,9 +389,9 @@ components:
         type:
           type: string
           enum:
-            - обычный
+            - regular
             - pro
-        avatar:
+        avatarUrl:
           type: string
           format: uri
 

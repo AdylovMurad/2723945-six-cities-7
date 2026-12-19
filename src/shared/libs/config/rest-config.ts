@@ -8,11 +8,7 @@ export class RestConfig implements Config<RestSchema> {
   private readonly config: RestSchema;
 
   constructor() {
-    const parsedOutput = config({ quiet: true });
-
-    if (parsedOutput.error) {
-      throw new Error('Can\'t read .env file. Perhaps the file does not exist.');
-    }
+    config({ quiet: true });
 
     configRestSchema.load({});
     configRestSchema.validate({ allowed: 'strict' });

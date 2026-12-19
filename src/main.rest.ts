@@ -1,4 +1,3 @@
-
 import 'reflect-metadata';
 import { Component } from './shared/types/index.js';
 import { RestApplication } from './rest/rest-application.js';
